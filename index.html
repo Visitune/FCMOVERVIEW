@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Réglementation UE – Matériaux au contact des aliments</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --teal: #0F6E56; --teal-l: #E1F5EE; --teal-m: #1D9E75; --teal-d: #085041;
+    --blue: #185FA5; --blue-l: #E6F1FB; --blue-m: #378ADD;
+    --amber: #BA7517; --amber-l: #FAEEDA; --amber-m: #EF9F27;
+    --coral: #993C1D; --coral-l: #FAECE7; --coral-m: #D85A30;
+    --gray: #5F5E5A; --gray-l: #F1EFE8; --gray-m: #888780;
+    
+    --text: #1a1a18; --text-s: #4a4a47; --border: #e0ddd4;
+    --bg: #fafaf7; --card: #ffffff;
+
+    /* Badges & Chips */
+    --badge-teal-bg: #C2EBD9; --badge-teal-fg: #04342C;
+    --badge-blue-bg: #C8DFF6; --badge-blue-fg: #042C53;
+    --badge-amber-bg: #F5D9A0; --badge-amber-fg: #412402;
+    --badge-coral-bg: #F5C4B3; --badge-coral-fg: #4A1B0C;
+    --badge-gray-bg: #D3D1C7; --badge-gray-fg: #1a1a18;
+
+    --hint-bg: #ddeef9; --hint-fg: #042C53;
+  }
+
+  /* Mode sombre automatique */
+  @media(prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0c; --card: #18181a; --text: #e8e5db; --text-s: #b0aea6; --border: #333330;
+      --teal-l: #0a2e24; --blue-l: #0a1e35; --amber-l: #2a1800; --coral-l: #2e1008; --gray-l: #222220;
+      
+      --badge-teal-bg: #0F3D2E; --badge-teal-fg: #5DCAA5;
+      --badge-blue-bg: #0a2244; --badge-blue-fg: #85B7EB;
+      --badge-amber-bg: #2a1800; --badge-amber-fg: #FAC775;
+      --badge-coral-bg: #2e1008; --badge-coral-fg: #F0997B;
+      --badge-gray-bg: #2C2C2A; --badge-gray-fg: #D3D1C7;
+
+      --hint-bg: #0a1e35; --hint-fg: #85B7EB;
+    }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* Gère les encoches iOS (iPhone X et +) */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--teal-d) 0%, var(--teal) 60%, var(--teal-m) 100%);
+    color: #fff;
+    padding: calc(40px + env(safe-area-inset-top)) 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+    border-radius: 20px; padding: 6px 16px;
+    font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .hero-tag .dot {
+    width: 8px; height: 8px; background: #4ADED4; border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: .4 } }
+
+  .btn-download {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #ffffff; color: var(--teal-d);
+    border: none; border-radius: 12px;
+    padding: 10px 18px; font-size: 14px; font-weight: 600; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    /* Optimisation Touch */
+    touch-action: manipulation;
+    min-height: 44px; /* Standard iOS */
+  }
+  .btn-download:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .btn-download:active { transform: translateY(0); }
+
+  .hero h1 { font-family: 'IBM Plex Sans', sans-serif; font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+  .hero h1 span { color: #4ADED4; }
+  .hero p { font-size: 16px; opacity: .9; max-width: 600px; line-height: 1.7; margin-bottom: 24px; }
+  
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hbadge { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 500; }
+  .hbadge.new { background: rgba(255,210,50,.2); border-color: rgba(255,210,50,.4); color: #FFD232; font-weight: 600; }
+
+  .main { padding: 40px 24px calc(40px + env(safe-area-inset-bottom)); max-width: 1100px; margin: 0 auto; }
+
+  /* TABS - Amélioration pour iOS */
+  .tab-bar {
+    display: flex; gap: 4px; background: var(--gray-l); border-radius: 14px; padding: 6px;
+    margin-bottom: 32px; overflow-x: auto; 
+    -webkit-overflow-scrolling: touch; /* Scroll fluide iOS */
+    scrollbar-width: none; /* Cache scrollbar Firefox */
+  }
+  .tab-bar::-webkit-scrollbar { display: none; } /* Cache scrollbar Chrome/Safari */
+  
+  .tab-btn {
+    flex: 1; min-width: max-content; padding: 12px 20px;
+    border: none; background: transparent; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; color: var(--text-s);
+    cursor: pointer; transition: all .2s; 
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    touch-action: manipulation;
+    min-height: 44px; /* Standard tactique iOS */
+  }
+  .tab-btn.active { background: var(--card); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .tab-panel { display: none; animation: fadeIn .3s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: translateY(0) } }
+
+  /* SCHEMA INTERACTIF OPTIMISÉ MOBILE */
+  .schema-container {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .schema-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 12px;
+  }
+  /* C'est la clé de la lisibilité sur mobile: forcer une largeur min */
+  .schema-svg {
+    width: 100%;
+    min-width: 760px; /* Ne rétrécit jamais sous sa taille idéale */
+    height: auto;
+    cursor: default;
+    display: block;
+  }
+  
+  .mobile-swipe-hint {
+    display: none;
+    text-align: center; font-size: 12px; color: var(--text-s);
+    margin-bottom: 12px; font-weight: 600;
+  }
+  @media (max-width: 800px) {
+    .mobile-swipe-hint { display: block; }
+  }
+
+  .schema-node { cursor: pointer; transition: opacity .2s; touch-action: manipulation; }
+  .schema-node:hover, .schema-node:active { opacity: .7; }
+
+  /* PANNEAU DETAIL */
+  .detail-panel { background: var(--card); border: 2px solid var(--teal-m); border-radius: 16px; padding: 24px; margin-top: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+  .detail-panel h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .detail-panel .reg-id { display: inline-block; background: var(--badge-teal-bg); color: var(--badge-teal-fg); border-radius: 8px; padding: 4px 12px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .detail-panel .detail-text { font-size: 15px; color: var(--text-s); line-height: 1.6; margin-bottom: 16px; }
+  .detail-panel .detail-text ul { padding-left: 20px; margin-top: 10px; margin-bottom: 10px; }
+  .detail-panel .detail-text li { margin-bottom: 6px; }
+  .detail-panel .detail-text strong { color: var(--text); }
+  
+  .detail-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .dlink { 
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; 
+    font-size: 14px; font-weight: 600; text-decoration: none; border: 1.5px solid; transition: all .2s; cursor: pointer;
+    touch-action: manipulation; min-height: 44px;
+  }
+  .dlink.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .dlink.primary:hover { background: var(--teal-d); border-color: var(--teal-d); }
+  .dlink.ext { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .dlink.ext:hover { background: #0C447C; border-color: #0C447C; }
+  .dlink.secondary { background: var(--card); color: var(--blue-m); border-color: var(--blue-m); }
+  
+  .close-btn { float: right; background: var(--gray-l); border: none; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .close-btn:hover { background: #e0ddd4; }
+
+  .chip-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+  .chip { padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .chip.mat { background: var(--badge-blue-bg); color: var(--badge-blue-fg); }
+  .chip.sub { background: var(--badge-amber-bg); color: var(--badge-amber-fg); }
+  .chip.nonreg { background: var(--badge-gray-bg); color: var(--badge-gray-fg); }
+  .chip.new { background: var(--badge-coral-bg); color: var(--badge-coral-fg); }
+
+  /* CARDS GRID */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .reg-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; transition: transform .2s, box-shadow .2s, border-color .2s; cursor: pointer; display: flex; flex-direction: column; }
+  .reg-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.06); border-color: var(--teal-m); }
+  
+  .rc-badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 5px 12px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 16px; align-self: flex-start; }
+  .rc-badge.gen { background: var(--badge-teal-bg); color: var(--badge-teal-fg); }
+  .rc-badge.mat { background: var(--badge-blue-bg); color: var(--badge-blue-fg); }
+  .rc-badge.sub { background: var(--badge-amber-bg); color: var(--badge-amber-fg); }
+  .rc-badge.new-reg { background: var(--badge-coral-bg); color: var(--badge-coral-fg); }
+  
+  .reg-card h3 { font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; color: var(--text); }
+  .reg-card p { font-size: 14px; color: var(--text-s); line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+  .reg-card a { font-size: 14px; color: var(--teal); text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding: 8px 0; }
+  
+  /* INFOS KEY */
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 16px; text-align: center; }
+  .kpi .kpi-v { font-family: 'IBM Plex Sans', sans-serif; font-size: 28px; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 6px; }
+  .kpi .kpi-l { font-size: 13px; font-weight: 500; color: var(--text-s); }
+
+  /* HINT */
+  .hint { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--hint-fg); margin-bottom: 20px; padding: 14px 18px; background: var(--hint-bg); border-radius: 12px; font-weight: 500; }
+  
+  h2.section-title { font-family: 'IBM Plex Sans', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 24px; color: var(--text); }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+  /* SEARCH */
+  .search-bar { display: flex; gap: 8px; margin-bottom: 24px; position: relative; }
+  .search-bar input { flex: 1; padding: 14px 16px 14px 44px; border: 1px solid var(--border); border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; background: var(--card); color: var(--text); transition: border-color 0.2s; -webkit-appearance: none; }
+  .search-bar input:focus { outline: none; border-color: var(--teal-m); box-shadow: 0 0 0 3px var(--teal-l); }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-s); pointer-events: none; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 32px; }
+  .tl-dot { position: absolute; left: -28px; top: 4px; width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--border); }
+  .tl-item.active .tl-dot { background: var(--teal); box-shadow: 0 0 0 2px var(--teal); z-index: 2; }
+  .tl-item.warn .tl-dot { background: var(--amber-m); box-shadow: 0 0 0 2px var(--amber-m); }
+  .tl-item.done .tl-dot { background: var(--gray-m); box-shadow: 0 0 0 2px var(--gray-m); }
+  .tl-date { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-s); margin-bottom: 6px; }
+  .tl-title { font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .tl-desc { font-size: 15px; color: var(--text-s); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="header-actions">
+      <div class="hero-tag"><span class="dot"></span>En vigueur depuis le 16 mars 2025</div>
+      <button class="btn-download" onclick="downloadHTML()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Télécharger une copie
+      </button>
+    </div>
+    <h1>Législation UE sur les matériaux<br><span>au contact des aliments</span></h1>
+    <p>Vue d'ensemble interactive du cadre réglementaire européen (FCM) — du règlement socle jusqu'aux mesures spécifiques par matériau et substance, incluant la mise à jour majeure <strong>2025/351</strong>.</p>
+    <div class="hero-badges">
+      <div class="hbadge new"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> Règlement (UE) 2025/351</div>
+      <div class="hbadge">Règlement (CE) 1935/2004</div>
+      <div class="hbadge">BPA — (UE) 2024/3190</div>
+      <div class="hbadge">GMP (CE) 2023/2006</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('schema',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17h7M17.5 14v7"/></svg> 
+      Schéma interactif
+    </button>
+    <button class="tab-btn" onclick="switchTab('regs',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> 
+      Réglementations
+    </button>
+    <button class="tab-btn" onclick="switchTab('2025',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 
+      Reg. 2025/351
+    </button>
+    <button class="tab-btn" onclick="switchTab('timeline',this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 
+      Calendrier
+    </button>
+  </div>
+
+  <!-- TAB 1: SCHEMA -->
+  <div id="tab-schema" class="tab-panel active">
+    <div class="hint">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+      Cliquez sur un bloc du schéma pour afficher les détails et accéder aux textes officiels.
+    </div>
+    
+    <div class="schema-container">
+      <div class="mobile-swipe-hint">↔️ Balayez pour explorer le schéma complet</div>
+      <div class="schema-wrap">
+        <svg class="schema-svg" viewBox="0 0 760 620" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+            <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+          </defs>
+
+          <!-- BACKGROUND LABEL -->
+          <text x="380" y="22" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="13" font-weight="600" fill="#888780" letter-spacing="2">VUE D'ENSEMBLE — LÉGISLATION UE FCM</text>
+
+          <!-- REG 1935/2004 -->
+          <g class="schema-node" onclick="showDetail('reg1935')">
+            <rect x="280" y="36" width="200" height="56" rx="12" fill="#085041" stroke="#0F6E56" stroke-width="2"/>
+            <text x="380" y="58" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="14" font-weight="700" fill="#9FE1CB">Règlement (CE)</text>
+            <text x="380" y="78" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="14" font-weight="700" fill="#9FE1CB">n° 1935/2004</text>
+          </g>
+
+          <line x1="380" y1="93" x2="380" y2="155" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- GMP 2023/2006 -->
+          <g class="schema-node" onclick="showDetail('gmp')">
+            <rect x="270" y="156" width="220" height="52" rx="12" fill="#1D9E75" stroke="#0F6E56" stroke-width="2"/>
+            <text x="380" y="176" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="13" font-weight="700" fill="#E1F5EE">GMP — Règlement (CE)</text>
+            <text x="380" y="196" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="13" font-weight="700" fill="#E1F5EE">n° 2023/2006</text>
+          </g>
+
+          <!-- REG 2025/351 badge -->
+          <g class="schema-node" onclick="showDetail('reg2025')">
+            <rect x="30" y="36" width="200" height="56" rx="12" fill="#D85A30" stroke="#993C1D" stroke-width="2"/>
+            <text x="130" y="56" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="12" font-weight="700" fill="#fff">★ RÈGLEMENT</text>
+            <text x="130" y="75" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="14" font-weight="800" fill="#fff">2025/351</text>
+          </g>
+          
+          <path d="M230 64 L279 64" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+          <line x1="130" y1="93" x2="130" y2="280" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M130 280 L148 280" fill="none" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+          <!-- National -->
+          <g class="schema-node" onclick="showDetail('national')">
+            <rect x="540" y="156" width="190" height="52" rx="12" fill="#2C2C2A" stroke="#888780" stroke-width="2"/>
+            <text x="635" y="176" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="13" font-weight="600" fill="#e8e5db">Réglementations</text>
+            <text x="635" y="195" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="13" font-weight="600" fill="#e8e5db">nationales</text>
+          </g>
+          <line x1="490" y1="182" x2="539" y2="182" stroke="#888780" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+          <line x1="320" y1="208" x2="260" y2="270" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="440" y1="208" x2="510" y2="270" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- Mesures spécifiques -->
+          <g class="schema-node" onclick="showDetail('specific')">
+            <rect x="148" y="272" width="188" height="44" rx="10" fill="#E1F5EE" stroke="#1D9E75" stroke-width="2"/>
+            <text x="242" y="298" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="14" font-weight="700" fill="#085041">Mesures spécifiques</text>
+          </g>
+
+          <!-- Matériaux non couverts -->
+          <g class="schema-node" onclick="showDetail('nonreg')">
+            <rect x="430" y="272" width="210" height="44" rx="10" fill="#F1EFE8" stroke="#888780" stroke-width="2"/>
+            <text x="535" y="292" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="13" font-weight="600" fill="#2C2C2A">Matériaux non régulés</text>
+            <text x="535" y="308" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="500" fill="#4a4a47">par mesure spécifique</text>
+          </g>
+
+          <line x1="205" y1="317" x2="180" y2="368" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr)"/>
+          <line x1="278" y1="317" x2="300" y2="368" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr)"/>
+
+          <!-- BOX MATÉRIAUX -->
+          <g class="schema-node" onclick="showDetail('materials')">
+            <rect x="30" y="368" width="250" height="214" rx="14" fill="#E6F1FB" stroke="#185FA5" stroke-width="2"/>
+            <text x="155" y="393" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="14" font-weight="800" fill="#185FA5">MATÉRIAUX</text>
+            <text x="48" y="415" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0C447C">• Matières plastiques (UE) 10/2011</text>
+            <text x="48" y="434" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0C447C">• Céramiques (Dir. 84/500/EEC)</text>
+            <text x="48" y="453" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0C447C">• Film cellulose (Dir. 007/42/EC)</text>
+            <text x="48" y="472" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0C447C">• Plastiques recyclés (UE) 2022/1616</text>
+            <text x="48" y="491" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#0C447C">• Mat. actifs/intelligents</text>
+            <text x="48" y="507" font-family="'DM Sans',sans-serif" font-size="11" font-weight="500" fill="#185FA5">  (CE) 450/2009</text>
+
+            <g class="schema-node" onclick="showDetail('plastics')">
+              <rect x="44" y="518" width="100" height="24" rx="6" fill="#185FA5"/>
+              <text x="94" y="534" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#fff">→ 10/2011</text>
+            </g>
+            <g class="schema-node" onclick="showDetail('recycled')">
+              <rect x="154" y="518" width="110" height="24" rx="6" fill="#185FA5"/>
+              <text x="209" y="534" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#fff">→ 2022/1616</text>
+            </g>
+            <text x="155" y="572" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#378ADD">Cliquez pour les liens officiels</text>
+          </g>
+
+          <!-- BOX SUBSTANCES -->
+          <g class="schema-node" onclick="showDetail('substances')">
+            <rect x="298" y="368" width="232" height="214" rx="14" fill="#FAEEDA" stroke="#BA7517" stroke-width="2"/>
+            <text x="414" y="393" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="14" font-weight="800" fill="#BA7517">SUBSTANCES</text>
+            <text x="314" y="415" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#633806">• Nitrosamines Dir. 93/11/EEC</text>
+            <text x="314" y="434" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#633806">• BADGE, BFDGE &amp; NOGE</text>
+            <text x="314" y="450" font-family="'DM Sans',sans-serif" font-size="11" font-weight="500" fill="#854F0B">  (CE) 1895/2005</text>
+            <text x="314" y="470" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#633806">• Bisphénol A (BPA)</text>
+            <text x="314" y="487" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#D85A30">  (UE) 2024/3190 ✦</text>
+            <text x="314" y="507" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#633806">• Mélamine &amp; PAAs</text>
+            <text x="314" y="523" font-family="'DM Sans',sans-serif" font-size="11" font-weight="500" fill="#854F0B">  (CE) 284/2011</text>
+
+            <g class="schema-node" onclick="showDetail('bpa')">
+              <rect x="314" y="540" width="112" height="24" rx="6" fill="#BA7517"/>
+              <text x="370" y="556" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#fff">→ BPA 2024/3190</text>
+            </g>
+            <text x="414" y="572" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#EF9F27">Cliquez pour les liens officiels</text>
+          </g>
+
+          <!-- BOX non régulés -->
+          <g class="schema-node" onclick="showDetail('nonreg')">
+            <rect x="546" y="368" width="194" height="214" rx="14" fill="#F1EFE8" stroke="#888780" stroke-width="2"/>
+            <text x="643" y="393" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="13" font-weight="700" fill="#1a1a18">Cela comprend :</text>
+            <text x="562" y="415" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Adhésifs</text>
+            <text x="562" y="432" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Caoutchoucs</text>
+            <text x="562" y="449" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Verre</text>
+            <text x="562" y="466" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Métaux &amp; alliages</text>
+            <text x="562" y="483" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Résines échangeuses</text>
+            <text x="562" y="500" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Papier &amp; carton</text>
+            <text x="562" y="517" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Encres d'impression</text>
+            <text x="562" y="534" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Bois, Textiles, Cires</text>
+            <text x="562" y="551" font-family="'DM Sans',sans-serif" font-size="12" font-weight="500" fill="#4a4a47">• Vernis &amp; revêtements</text>
+            <text x="643" y="572" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#888780">→ Règlements nationaux</text>
+          </g>
+
+          <line x1="535" y1="300" x2="560" y2="370" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+
+          <!-- Légende -->
+          <rect x="30" y="596" width="14" height="14" rx="4" fill="#085041"/>
+          <text x="52" y="608" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#888780">Règlement général</text>
+          <rect x="170" y="596" width="14" height="14" rx="4" fill="#D85A30"/>
+          <text x="192" y="608" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#888780">Amendement 2025</text>
+          <rect x="315" y="596" width="14" height="14" rx="4" fill="#185FA5"/>
+          <text x="337" y="608" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#888780">Matériaux</text>
+          <rect x="410" y="596" width="14" height="14" rx="4" fill="#BA7517"/>
+          <text x="432" y="608" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#888780">Substances</text>
+          <rect x="515" y="596" width="14" height="14" rx="4" fill="#2C2C2A"/>
+          <text x="537" y="608" font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#888780">Non harmonisé</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Panneau détails (caché par défaut) -->
+    <div id="detail-panel" style="display:none"></div>
+  </div>
+
+  <!-- TAB 2: RÉGLEMENTATIONS -->
+  <div id="tab-regs" class="tab-panel">
+    <div class="search-bar">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Rechercher par mot-clé (ex: plastique, BPA, recyclé)..." oninput="filterCards(this.value)">
+    </div>
+    
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-v">6+</div><div class="kpi-l">Règlements spécifiques</div></div>
+      <div class="kpi"><div class="kpi-v">2025</div><div class="kpi-l">Dernière mise à jour</div></div>
+      <div class="kpi"><div class="kpi-v">17</div><div class="kpi-l">Catégories de matériaux</div></div>
+      <div class="kpi"><div class="kpi-v">EU</div><div class="kpi-l">Portée géographique</div></div>
+    </div>
+    
+    <div class="cards-grid" id="cards-grid">
+      <!-- Les cartes de réglementations restent identiques en contenu mais adoptent les nouvelles marges -->
+      <div class="reg-card" data-tags="général socle cadre" onclick="switchTab('schema',null);showDetail('reg1935')">
+        <div class="rc-badge gen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Règlement général</div>
+        <h3>Règlement (CE) n° 1935/2004</h3>
+        <p>Cadre légal harmonisé pour tous les matériaux au contact des aliments. Principe de sécurité et d'inertie. Base de toute la législation FCM en Europe.</p>
+        <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32004R1935" target="_blank" onclick="event.stopPropagation()">Ouvrir sur EUR-Lex <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+
+      <div class="reg-card" data-tags="GMP fabrication bonnes pratiques" onclick="switchTab('schema',null);showDetail('gmp')">
+        <div class="rc-badge gen"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg> Fabrication / GMP</div>
+        <h3>Règlement (CE) n° 2023/2006 — GMP</h3>
+        <p>Bonnes pratiques de fabrication pour les matériaux FCM : locaux, systèmes d'assurance qualité, documentation et traçabilité tout au long de la chaîne.</p>
+        <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32006R2023" target="_blank" onclick="event.stopPropagation()">Ouvrir sur EUR-Lex <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+
+      <div class="reg-card" data-tags="plastique matière 2025 amendement nouveau" onclick="switchTab('2025',null)">
+        <div class="rc-badge new-reg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 2025 — Nouveau</div>
+        <h3>Règlement (UE) 2025/351</h3>
+        <p>Amende le règlement 10/2011 (plastiques), 2022/1616 (recyclés) et 2023/2006 (GMP). Renforce la pureté, l'étiquetage et traite des NIAS.</p>
+        <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32025R0351" target="_blank" onclick="event.stopPropagation()">Ouvrir sur EUR-Lex <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+
+      <div class="reg-card" data-tags="plastique matière">
+        <div class="rc-badge mat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg> Matériaux plastiques</div>
+        <h3>Règlement (UE) n° 10/2011</h3>
+        <p>Règle les matières plastiques au contact des aliments : liste positive de substances autorisées, limites de migration, déclaration de conformité.</p>
+        <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R0010" target="_blank">Ouvrir sur EUR-Lex <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+
+      <div class="reg-card" data-tags="recyclé plastique">
+        <div class="rc-badge mat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg> Plastiques recyclés</div>
+        <h3>Règlement (UE) 2022/1616</h3>
+        <p>Encadre l'utilisation de matières plastiques recyclées au contact alimentaire. Remplace l'ancien règlement (CE) n° 282/2008.</p>
+        <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R1616" target="_blank">Ouvrir sur EUR-Lex <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+
+      <div class="reg-card" data-tags="BPA bisphénol substance">
+        <div class="rc-badge sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg> Substance — BPA</div>
+        <h3>Règlement (UE) 2024/3190</h3>
+        <p>Interdit le bisphénol A (BPA) et autres bisphénols dans certains matériaux FCM. Mise à jour majeure de la réglementation sur cette substance.</p>
+        <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R3190" target="_blank">Ouvrir sur EUR-Lex <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 2025/351 -->
+  <div id="tab-2025" class="tab-panel">
+    <div style="background:var(--coral-l); border:1px solid var(--coral-m); border-radius:16px; padding:24px; margin-bottom:32px;">
+      <div style="display:flex; align-items:center; gap:16px; margin-bottom:16px;">
+        <span style="display:flex; align-items:center; justify-content:center; width:52px; height:52px; background:var(--coral-m); border-radius:12px; flex-shrink:0;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </span>
+        <div>
+          <h2 style="font-family:'IBM Plex Sans',sans-serif; font-size:22px; font-weight:700; color:var(--coral); margin-bottom:4px;">Règlement (UE) 2025/351</h2>
+          <p style="font-size:14px; font-weight:500; color:var(--coral); opacity:.9;">En vigueur depuis le 16 mars 2025</p>
+        </div>
+      </div>
+      <p style="font-size:15px; color:var(--coral-text); line-height:1.7;">Cet amendement majeur — souvent appelé <strong>« Quality Amendment »</strong> — met à jour trois règlements clés sur les matières plastiques au contact des aliments. Il renforce particulièrement les exigences de pureté chimique, l'évaluation des substances non intentionnelles (NIAS) et l'étiquetage des contenants réutilisables.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="reg-card">
+        <div class="rc-badge new-reg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Pureté &amp; NIAS</div>
+        <h3>Exigences de haute pureté</h3>
+        <p>Nouvelles spécifications pour les substances de fabrication. Prise en compte obligatoire des substances non-intentionnellement ajoutées (NIAS) avec évaluation toxicologique.</p>
+      </div>
+      <div class="reg-card">
+        <div class="rc-badge new-reg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg> Articles réutilisables</div>
+        <h3>Migration répétée</h3>
+        <p>Les articles à usage répété doivent garantir que la migration ne croît pas au fil des cycles. Tests rigoureux requis (généralement 3 fois successives).</p>
+      </div>
+      <div class="reg-card">
+        <div class="rc-badge new-reg"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg> Étiquetage</div>
+        <h3>Nouvelles obligations</h3>
+        <p>Les articles plastiques à usage répété doivent indiquer lisiblement : les types d'aliments compatibles, les conditions de température, et les avertissements sur la détérioration.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: TIMELINE -->
+  <div id="tab-timeline" class="tab-panel">
+    <h2 class="section-title">Calendrier réglementaire clé</h2>
+    <div class="timeline">
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-date">27 octobre 2004</div>
+        <div class="tl-title">Règlement (CE) n° 1935/2004 — Cadre général</div>
+        <div class="tl-desc">Établissement du cadre harmonisé européen pour les matériaux au contact des aliments. Principe de sécurité et d'inertie.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-date">22 décembre 2006</div>
+        <div class="tl-title">Règlement (CE) n° 2023/2006 — GMP</div>
+        <div class="tl-desc">Bonnes pratiques de fabrication pour tous les stades de production des FCM.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-date">15 janvier 2011</div>
+        <div class="tl-title">Règlement (UE) n° 10/2011 — Plastiques</div>
+        <div class="tl-desc">Règlement spécifique pour les matières plastiques. Liste positive de substances autorisées, limites de migration.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-date">12 octobre 2022</div>
+        <div class="tl-title">Règlement (UE) 2022/1616 — Plastiques recyclés</div>
+        <div class="tl-desc">Nouveau cadre pour les matières plastiques recyclées au contact alimentaire, remplaçant progressivement le règlement 282/2008.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-date">19 décembre 2024</div>
+        <div class="tl-title">Règlement (UE) 2024/3190 — BPA</div>
+        <div class="tl-desc">Restriction et interdiction du bisphénol A (BPA) et autres bisphénols dans les matériaux FCM.</div>
+      </div>
+      <div class="tl-item active">
+        <div class="tl-dot"></div>
+        <div class="tl-date">16 mars 2025 — EN VIGUEUR</div>
+        <div class="tl-title">Règlement (UE) 2025/351 — « Quality Amendment »</div>
+        <div class="tl-desc">Amendement majeur des règlements 10/2011, 2022/1616 et 2023/2006. Haute pureté, NIAS, étiquetage articles réutilisables, plastiques recyclés. Abrogation du règlement 282/2008.</div>
+      </div>
+      <div class="tl-item warn">
+        <div class="tl-dot"></div>
+        <div class="tl-date">16 décembre 2025 — Échéance déclaration</div>
+        <div class="tl-title">Fin de la période de déclaration intermédiaire</div>
+        <div class="tl-desc">Les produits mis sur le marché après cette date et non conformes à 2025/351 doivent l'indiquer explicitement dans leur déclaration de conformité.</div>
+      </div>
+      <div class="tl-item warn">
+        <div class="tl-dot"></div>
+        <div class="tl-date">16 septembre 2026 — Écoulement des stocks</div>
+        <div class="tl-title">Fin de la période transitoire principale</div>
+        <div class="tl-desc">Les matériaux conformes à l'ancienne version de 10/2011 ne peuvent plus être mis sur le marché après cette date. Les stocks existants peuvent être écoulés jusqu'à épuisement.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// Icônes partagées
+const ICON_EXT = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+const ICON_CLOSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
+// Base de données locale pour les détails du schéma interactif
+const DETAILS = {
+  reg1935: {
+    title: "Règlement (CE) n° 1935/2004",
+    badge: "Règlement cadre de base",
+    desc: `Le règlement cadre (CE) n° 1935/2004 est la pierre angulaire de la législation européenne sur les FCM.
+    <ul>
+      <li><strong>Principe d'inertie (Art. 3) :</strong> Les matériaux ne doivent pas céder leurs constituants aux aliments en quantités dangereuses pour la santé humaine.</li>
+      <li><strong>Qualité organoleptique :</strong> Interdiction de modifier la composition, le goût ou l'odeur des aliments de manière inacceptable.</li>
+      <li><strong>Traçabilité (Art. 17) :</strong> Obligation absolue d'identifier les fournisseurs et clients à "une étape en amont, une étape en aval".</li>
+      <li><strong>Étiquetage (Art. 15) :</strong> Symbole obligatoire du "verre et de la fourchette" (sauf contact évident) et mentions explicites d'usage.</li>
+    </ul>`,
+    chips: [{label:"Tous les FCM",type:"mat"},{label:"Principe d'inertie",type:"mat"}],
+    links:[ {href:"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32004R1935",label:"Ouvrir sur EUR-Lex",cls:"primary"} ]
+  },
+  gmp: {
+    title: "Règlement (CE) n° 2023/2006 (GMP)",
+    badge: "Bonnes pratiques",
+    desc: `Garantit que les matériaux sont systématiquement produits de manière contrôlée selon des standards rigoureux.
+    <ul>
+      <li><strong>Système d'assurance qualité (QA) :</strong> Exige une politique d'entreprise documentée et un système garantissant la conformité FCM constante.</li>
+      <li><strong>Contrôle qualité (QC) :</strong> Suivi de la production, tests de conformité réguliers sur les lots et gestion des non-conformités.</li>
+      <li><strong>Documentation :</strong> Conservation obligatoire des dossiers techniques et des spécifications (Déclarations de Conformité, résultats d'analyses).</li>
+      <li><strong>Encres d'impression :</strong> Contient des règles spécifiques pour prévenir le "maculage" (transfert d'encre sur la face en contact avec l'aliment).</li>
+    </ul>`,
+    chips: [{label:"Qualité",type:"mat"}],
+    links:[ {href:"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32006R2023",label:"Texte officiel",cls:"primary"} ]
+  },
+  reg2025: {
+    title: "Règlement (UE) 2025/351",
+    badge: "Nouveau (16/03/2025)",
+    desc: `L'amendement "Qualité" 2025/351 modernise profondément l'évaluation et la maîtrise des risques pour les plastiques.
+    <ul>
+      <li><strong>Substances Non Intentionnelles (NIAS) :</strong> Exigence stricte d'évaluation toxicologique des impuretés, oligomères et produits de dégradation.</li>
+      <li><strong>Articles réutilisables :</strong> La migration chimique ne doit pas augmenter au fil des cycles d'utilisation (obligation d'un test de 3 extractions successives).</li>
+      <li><strong>Critères de pureté :</strong> Renforcement drastique des seuils de pureté des substances utilisées pour la fabrication.</li>
+      <li><strong>Étiquetage et Usage :</strong> Nouvelles règles d'information pour le consommateur sur la durée de vie et les conditions pour éviter la dégradation des articles réutilisables.</li>
+    </ul>`,
+    chips: [{label:"Plastiques",type:"mat"},{label:"NIAS",type:"new"}],
+    links:[ {href:"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32025R0351",label:"Texte EUR-Lex",cls:"primary"} ]
+  },
+  specific: {
+    title: "Mesures spécifiques de l'UE",
+    badge: "Textes ciblés",
+    desc: `L'Article 5 du Règlement 1935/2004 permet à la Commission d'adopter des règles spécifiques par famille de matériaux.
+    <ul>
+      <li><strong>Approche ciblée :</strong> Permet d'adapter les exigences de sécurité (limites de migration, tests) à la nature physique et chimique du matériau.</li>
+      <li><strong>Avis EFSA :</strong> Ces mesures sont systématiquement basées sur les évaluations toxicologiques de l'Autorité Européenne de Sécurité des Aliments.</li>
+      <li><strong>Déclaration de conformité :</strong> Rend obligatoire l'émission d'un document écrit détaillé attestant de la sécurité du matériau.</li>
+    </ul>`,
+    chips: [{label:"Ciblé",type:"mat"}],
+    links:[]
+  },
+  nonreg: {
+    title: "Matériaux non harmonisés",
+    badge: "Droit national",
+    desc: `Pour les matériaux sans réglementation européenne spécifique, l'UE s'en remet aux États membres.
+    <ul>
+      <li><strong>Le principe d'inertie :</strong> L'Art. 3 du règlement 1935/2004 s'applique toujours comme socle de sécurité inconditionnel.</li>
+      <li><strong>Reconnaissance mutuelle :</strong> Un produit légalement commercialisé dans un État membre peut l'être dans les autres.</li>
+      <li><strong>Guides professionnels :</strong> Les industriels s'appuient souvent sur des résolutions du Conseil de l'Europe ou des guides sectoriels (ex: CEPE pour les encres).</li>
+    </ul>`,
+    chips: [{label:"Papier",type:"nonreg"},{label:"Verre",type:"nonreg"}],
+    links:[]
+  },
+  materials: {
+    title: "Catégories de matériaux régulées",
+    badge: "Focus UE",
+    desc: `L'Europe a légiféré en priorité sur les matériaux présentant historiquement le plus de risques de transfert chimique ou d'usage massif.
+    <ul>
+      <li><strong>Plastiques (10/2011) :</strong> Le texte de référence le plus complexe et exhaustif de l'UE.</li>
+      <li><strong>Céramiques (84/500/EEC) :</strong> Contrôle strict de la libération de plomb et de cadmium par l'émail.</li>
+      <li><strong>Cellulose (2007/42/EC) :</strong> Réglemente les films de cellulose régénérée.</li>
+      <li><strong>Actifs & Intelligents (450/2009) :</strong> Encadre les emballages interagissant avec l'aliment (absorbeurs d'oxygène, indicateurs).</li>
+    </ul>`,
+    chips: [{label:"Plastiques",type:"mat"},{label:"Céramiques",type:"mat"}],
+    links:[]
+  },
+  substances: {
+    title: "Substances sous surveillance",
+    badge: "Restrictions UE",
+    desc: `Certains composants chimiques ou impuretés posent des risques avérés (toxicité, perturbation endocrinienne) et sont isolément réglementés.
+    <ul>
+      <li><strong>Nitrosamines (93/11/EEC) :</strong> Surveillance de leur libération par les tétines en caoutchouc.</li>
+      <li><strong>Dérivés époxy (1895/2005) :</strong> Limitation stricte du BADGE, BFDGE et NOGE dans les vernis de boîtes de conserve.</li>
+      <li><strong>Mélamine & PAAs (284/2011) :</strong> Contrôles douaniers renforcés pour l'importation de certains articles plastiques (ex: provenance Chine/Hong Kong).</li>
+    </ul>`,
+    chips: [{label:"BPA",type:"new"},{label:"Mélamine",type:"sub"}],
+    links:[]
+  },
+  plastics: {
+    title: "Règlement (UE) 10/2011 — Plastiques",
+    badge: "Matières plastiques",
+    desc: `C'est le règlement le plus détaillé, couvrant les plastiques monocouches, multicouches et les revêtements plastiques.
+    <ul>
+      <li><strong>Liste positive (Annexe I) :</strong> Seuls les monomères et additifs expressément évalués et listés peuvent être utilisés.</li>
+      <li><strong>Limites de migration (OML/SML) :</strong> Fixe la Migration Globale (10 mg/dm²) et les Migrations Spécifiques propres à chaque molécule toxique.</li>
+      <li><strong>Tests et Simulants :</strong> Définit rigoureusement les simulants (A, B, C, D1, D2, E) et les couples temps/température pour répliquer l'usage réel.</li>
+    </ul>`,
+    chips: [{label:"Liste positive",type:"mat"}],
+    links:[ {href:"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R0010",label:"Consulter 10/2011",cls:"primary"} ]
+  },
+  recycled: {
+    title: "Règlement 2022/1616 — Recyclés",
+    badge: "Économie circulaire",
+    desc: `Remplace l'ancien règlement 282/2008 pour accélérer et sécuriser le recyclage des emballages au contact alimentaire.
+    <ul>
+      <li><strong>Technologies validées :</strong> Autorise uniquement les procédés de décontamination approuvés par l'EFSA.</li>
+      <li><strong>Boucle fermée vs ouverte :</strong> Adapte les exigences de sécurité (très élevées pour le circuit ouvert où la source des déchets est variée).</li>
+      <li><strong>Registres européens :</strong> Création d'une base de données publique listant tous les recycleurs et procédés autorisés en UE.</li>
+    </ul>`,
+    chips: [{label:"Traçabilité",type:"mat"}],
+    links:[ {href:"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R1616",label:"Consulter 2022/1616",cls:"primary"} ]
+  },
+  bpa: {
+    title: "Interdiction du Bisphénol A (BPA)",
+    badge: "Santé publique",
+    desc: `Ce nouveau règlement représente l'aboutissement de plusieurs années d'évaluations sur la perturbation endocrinienne.
+    <ul>
+      <li><strong>Interdiction d'utilisation :</strong> Le BPA est interdit dans les contenants alimentaires (vernis de conserves, certains plastiques).</li>
+      <li><strong>Délais transitoires :</strong> L'interdiction entre en vigueur progressivement (délais de 18 à 36 mois selon l'industrie concernée).</li>
+      <li><strong>Substituts surveillés :</strong> Restrictions parallèles sur d'autres bisphénols de substitution (BPS, BPF) pour éviter les transferts de risque.</li>
+      <li><strong>Exceptions rares :</strong> Autorisées uniquement dans certaines synthèses chimiques lourdes si l'absence totale de migration est prouvée.</li>
+    </ul>`,
+    chips: [{label:"Interdiction",type:"new"}],
+    links:[ {href:"https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R3190",label:"Consulter 2024/3190",cls:"primary"} ]
+  },
+  national: {
+    title: "Réglementations nationales",
+    badge: "Droit local",
+    desc: `Les États membres pallient l'absence de règle européenne par leurs propres textes officiels.
+    <ul>
+      <li><strong>France (DGCCRF) :</strong> Publication de fiches techniques (ex: caoutchouc, métaux, papier). La Loi AGEC impose aussi des règles strictes sur les emballages.</li>
+      <li><strong>Allemagne (BfR) :</strong> Leurs recommandations sont extrêmement réputées et souvent utilisées de facto comme référence en Europe (ex: silicones).</li>
+      <li><strong>Pays-Bas (Warenwet) :</strong> Législation très structurée couvrant de nombreux matériaux considérés comme "non régulés" par l'UE.</li>
+    </ul>`,
+    chips: [], links:[]
+  }
+};
+
+// Afficher un détail au clic sur le schéma
+function showDetail(id) {
+  const d = DETAILS[id];
+  if (!d) return;
+  const panel = document.getElementById('detail-panel');
+  panel.style.display = 'block';
+  
+  const chips = (d.chips||[]).map(c => `<span class="chip ${c.type}">${c.label}</span>`).join('');
+  const links = (d.links||[]).map(l => `<a class="dlink ${l.cls}" href="${l.href}" target="_blank">${ICON_EXT} ${l.label}</a>`).join('');
+  
+  panel.innerHTML = `
+    <button class="close-btn" onclick="document.getElementById('detail-panel').style.display='none'" aria-label="Fermer">${ICON_CLOSE}</button>
+    <span class="reg-id">${d.badge}</span>
+    <h3>${d.title}</h3>
+    ${chips ? `<div class="chip-list">${chips}</div>` : ''}
+    <div class="detail-text">${d.desc}</div>
+    ${links ? `<div class="detail-links">${links}</div>` : ''}
+  `;
+  panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// Changement d'onglets
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  
+  document.getElementById('tab-'+id).classList.add('active');
+  
+  if (btn) {
+    btn.classList.add('active');
+    // Scroll automatique de la barre d'onglets pour centrer l'onglet actif sur mobile
+    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  } else {
+    // Cas où l'on clique sur un bouton dans une carte (redirige vers un onglet)
+    const btns = document.querySelectorAll('.tab-btn');
+    const map = {schema:0, regs:1, '2025':2, timeline:3};
+    if(map[id] !== undefined) {
+      btns[map[id]].classList.add('active');
+      btns[map[id]].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+}
+
+// Fonction de recherche (filtrage des cartes)
+function filterCards(query) {
+  const cards = document.querySelectorAll('#cards-grid .reg-card');
+  const lowerQuery = query.toLowerCase().trim();
+  
+  cards.forEach(card => {
+    const textContent = (card.textContent + ' ' + (card.dataset.tags || '')).toLowerCase();
+    card.style.display = textContent.includes(lowerQuery) ? 'flex' : 'none';
+  });
+}
+
+// Nouvelle fonction d'exportation pour télécharger la page HTML
+function downloadHTML() {
+  // On récupère tout le contenu HTML du document actuel
+  const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  
+  // On crée un blob (fichier binaire) à partir du string HTML
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  
+  // On crée une URL temporaire pour ce blob
+  const url = URL.createObjectURL(blob);
+  
+  // On crée un élément <a> virtuel pour simuler un clic de téléchargement
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'FCM-Regulations-UE.html';
+  
+  // Ajouter au DOM temporairement, cliquer, puis nettoyer
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  
+  // Libérer la mémoire
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
